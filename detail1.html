@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Produk - SIPEWA</title>
+    <style>
+    *{
+        margin: 0; padding: 0; box-sizing: border-box;
+        font-family: Arial, sans-serif;
+    }
+    body { background: #f5f5f5; color: #333; }
+    
+    /* HEADER & NAVBAR */
+    .header {
+        background: #002b6b; color: white; display: flex;
+        justify-content: space-between; align-items: center; padding: 15px 40px;
+    }
+    .logo { display: flex; align-items: center; gap: 10px; }
+    .logo img { width: 55px; height: 55px; object-fit: cover; border-radius: 50%; }
+    .logo h2 { font-size: 24px; }
+    .logo p { font-size: 12px; }
+    .search { display: flex; }
+    .search input { width: 350px; padding: 10px; border: none; outline: none; border-radius: 5px 0 0 5px; }
+    .search button { padding: 10px 15px; border: none; cursor: pointer; background: orange; color: white; border-radius: 0 5px 5px 0; font-weight: bold; }
+    .menu-kanan { display: flex; gap: 20px; align-items: center; }
+    .menu-kanan a { color: white; text-decoration: none; font-weight: bold; }
+    .navbar { background: #001f4d; padding: 15px; display: flex; justify-content: center; gap: 40px; }
+    .navbar a { color: white; text-decoration: none; font-weight: bold; }
+    .navbar a:hover { color: orange; }
+    .active { color: orange !important; border-bottom: 3px solid orange; padding-bottom: 5px; }
+
+    /* CONTAINER CONTENT */
+    .detail-container {
+        display: flex; gap: 40px; padding: 40px; margin: 30px auto;
+        max-width: 1200px; background: white; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    .detail-gambar { width: 50%; }
+    .detail-gambar img#main-img { width: 100%; height: 400px; object-fit: cover; border-radius: 10px; border: 1px solid #eee; }
+    .thumbnail { display: flex; gap: 10px; margin-top: 15px; }
+    .thumbnail img { width: 90px; height: 90px; object-fit: cover; border-radius: 8px; border: 2px solid #ddd; cursor: pointer; }
+    .thumbnail img:hover { border-color: orange; }
+    
+    .detail-info { width: 50%; }
+    .detail-info h1 { font-size: 32px; color: #002b6b; margin-bottom: 15px; }
+    .detail-info .harga { font-size: 28px; margin-bottom: 20px; color: #002b6b; font-weight: bold; }
+    .detail-info p { margin-bottom: 12px; line-height: 1.6; }
+    
+    /* BOX JUMLAH */
+    .jumlah-box { display: flex; align-items: center; gap: 5px; margin-top: 10px; margin-bottom: 25px; }
+    .jumlah-box button { width: 40px; height: 40px; border: none; background: #002b6b; color: white; border-radius: 5px; cursor: pointer; font-weight: bold; font-size: 18px; }
+    .jumlah-box button:hover { background: orange; color: #002b6b; }
+    .jumlah-box input { width: 60px; height: 40px; text-align: center; padding: 8px; border: 1px solid #ddd; border-radius: 5px; outline: none; }
+    .jumlah-box input::-webkit-outer-spin-button, .jumlah-box input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+    
+    /* BUTTONS */
+    .btn-group { display: flex; gap: 15px; }
+    .btn-group button { flex: 1; padding: 14px 25px; border-radius: 5px; cursor: pointer; font-weight: bold; font-size: 15px; transition: 0.2s; }
+    .btn-primary { background: #002b6b; color: white; border: none; }
+    .btn-primary:hover { background: #001f4d; }
+    .btn-secondary { background: white; color: #002b6b; border: 2px solid #002b6b; }
+    .btn-secondary:hover { background: #002b6b; color: white; }
+    
+    footer { background: #002b6b; color: white; text-align: center; padding: 20px; margin-top: 50px; }
+
+    @media(max-width:768px){
+        .header { flex-direction: column; gap: 15px; text-align: center; }
+        .search input { width: 100%; }
+        .detail-container { flex-direction: column; margin: 15px; padding: 20px; }
+        .detail-gambar, .detail-info { width: 100%; }
+        .detail-gambar img#main-img { height: 280px; }
+        .btn-group { flex-direction: column; }
+    }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">
+            <img src="/Logo Sipewa.jpeg" alt="Logo SIPEWA">
+            <div>
+                <h2>SIPEWA</h2>
+                <p>Pasar Ikan Waingapu</p>
+            </div>
+        </div>
+        <div class="search">
+            <input type="text" placeholder="Cari ikan segar...">
+            <button>🔍</button>
+        </div>
+        <div class="menu-kanan">
+            <a href="keranjang.html">🛒 Keranjang</a>
+            <a href="login.html">Login</a>
+        </div>
+    </header>
+
+    <nav class="navbar">
+        <a href="index.html">BERANDA</a>
+        <a href="produk.html" class="active">PRODUK</a>
+        <a href="keranjang.html">KERANJANG</a>
+    </nav>
+
+    <section class="detail-container">
+        <div class="detail-gambar">
+            <img id="main-img" src="/kakap.jpeg" alt="Ikan Kakap Merah">
+            <div class="thumbnail">
+                <img src="/tongkol.jpeg" alt="Varian 1" onclick="gantiGambar('/tongkol.jpeg')">
+                <img src="/mano.jpeg" alt="Varian 2" onclick="gantiGambar('/mano.jpeg')">
+                <img src="/cumi.jpeg" alt="Varian 3" onclick="gantiGambar('/cumi.jpeg')">
+            </div>
+        </div>
+
+        <div class="detail-info">
+            <h1>Ikan Kakap Merah</h1>
+            <p class="harga">Rp <span id="harga-ikan">100.000</span>/kg</p>
+
+            <p><b>Stok Tersedia:</b> 45 kg</p>
+            <p><b>Kategori:</b> Ikan Segar</p>
+            <p><b>Pedagang:</b> Pak Andi</p>
+            <br>
+
+            <h3>Deskripsi Produk</h3>
+            <p>
+                Ikan Kakap Merah segar hasil tangkapan nelayan asli Waingapu pada hari yang sama. 
+                Dijamin kualitasnya tinggi, tekstur daging padat, tanpa pengawet buatan, dan siap diolah.
+            </p>
+            <br>
+
+            <label><b>Jumlah Pembelian (kg):</b></label>
+            <div class="jumlah-box">
+                <button type="button" onclick="kurang()">-</button>
+                <input type="number" id="jumlah" value="1" min="1" readonly>
+                <button type="button" onclick="tambah()">+</button>
+            </div>
+
+            <div class="btn-group">
+                <button class="btn-primary" onclick="tambahKeranjang()">
+                    Tambah ke Keranjang
+                </button>
+               <button class="btn-secondary" onclick="beliSekarang()">
+               Beli Sekarang
+              </button>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 SIPEWA - Pasar Ikan Waingapu</p>
+    </footer>
+
+    <script>
+        function tambah() {
+            let jumlahInput = document.getElementById("jumlah");
+            jumlahInput.value = parseInt(jumlahInput.value) + 1;
+        }
+
+        function kurang() {
+            let jumlahInput = document.getElementById("jumlah");
+            let nilaiSekarang = parseInt(jumlahInput.value);
+            if(nilaiSekarang > 1){
+                jumlahInput.value = nilaiSekarang - 1;
+            }
+        }
+
+        function tambahKeranjang(){
+            let totalBeli = document.getElementById("jumlah").value;
+            alert("Berhasil menambahkan " + totalBeli + " kg Ikan Kakap Merah ke keranjang belanja Anda!");
+        }
+
+        function gantiGambar(sumberGambar) {
+            document.getElementById("main-img").src = sumberGambar;
+        }
+      function beliSekarang() {
+    let namaIkan = document.querySelector(".detail-info h1").innerText;
+    let hargaDasar = parseInt(document.getElementById("harga-ikan").innerText);
+    let jumlahKilo = parseInt(document.getElementById("jumlah").value);
+    
+    let totalHarga = hargaDasar * jumlahKilo;
+    
+    // Menyimpan data ke memori browser
+    localStorage.setItem("namaProduk", namaIkan);
+    localStorage.setItem("jumlahBeli", jumlahKilo);
+    localStorage.setItem("totalBelanja", totalHarga);
+    window.location.href = "checkout2.html";
+   }
+    </script> 
+
+</body>
+</html>

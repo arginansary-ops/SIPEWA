@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keranjang Belanja - SIPEWA</title>
+    <style>
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family:'Segoe UI', sans-serif;
+    }
+
+    body{
+        background:#f4f6f9;
+        color: #333;
+    }
+    .header{
+        background:#003b8e;
+        color:white;
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        padding:15px 40px;
+    }
+
+    .logo{
+        display:flex;
+        align-items:center;
+        gap:10px;
+    }
+
+    .logo img{
+        width:55px;
+        height:55px;
+        object-fit:cover;
+        border-radius: 50%;
+    }
+
+    .logo h2{ font-size:24px; }
+    .logo p{ font-size:12px; }
+
+    .search{ display:flex; }
+    .search input{
+        width:300px;
+        padding:10px;
+        border:none;
+        outline:none;
+        border-radius:5px 0 0 5px;
+    }
+
+    .search button{
+        padding:10px 15px;
+        border:none;
+        background: orange;
+        color: white;
+        cursor:pointer;
+        border-radius:0 5px 5px 0;
+    }
+
+    .menu-kanan{
+        display:flex;
+        gap:20px;
+    }
+
+    .menu-kanan a{
+        color:white;
+        text-decoration:none;
+        font-weight: bold;
+    }
+
+    .navbar{
+        background:#002b6b;
+        display:flex;
+        justify-content:center;
+        gap:40px;
+        padding:15px;
+    }
+
+    .navbar a{
+        color:white;
+        text-decoration:none;
+        font-weight:bold;
+    }
+
+    .active{
+        color:#ffd700 !important;
+        border-bottom: 2px solid #ffd700;
+        padding-bottom: 3px;
+    }
+    .keranjang-container{
+        max-width: 1200px;
+        margin: 30px auto;
+        padding: 0 20px;
+        display: flex;
+        gap: 20px;
+    }
+    .tabel-produk{
+        flex: 2;
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    .tabel-produk h2{
+        color: #003b8e;
+        margin-bottom: 20px;
+        border-bottom: 2px solid #eee;
+        padding-bottom: 10px;
+    }
+    table{
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    th, td{
+        padding: 15px;
+        text-align: left;
+        border-bottom: 1px solid #eee;
+    }
+
+    th {
+        background-color: #f8f9fa;
+        color: #555;
+    }
+
+    .produk-info{
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .produk-info img{
+        width: 70px;
+        height: 70px;
+        object-fit: cover;
+        border-radius: 8px;
+    }
+
+    .produk-info h4{
+        color: #003b8e;
+    }
+
+    .btn-hapus{
+        background: #dc3545;
+        color: white;
+        border: none;
+        padding: 5px 10px;
+        border-radius: 3px;
+        cursor: pointer;
+        font-size: 12px;
+    }
+
+    .btn-hapus:hover{
+        background: #bd2130;
+    }
+    .ringkasan-belanja{
+        flex: 1;
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        height: fit-content;
+    }
+    .ringkasan-belanja h3{
+        color: #003b8e;
+        margin-bottom: 20px;
+        border-bottom: 2px solid #eee;
+        padding-bottom: 10px;
+    }
+    .row-ringkasan{
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 15px;
+        font-size: 16px;
+    }
+    .total-harga{
+        font-weight: bold;
+        font-size: 18px;
+        color: #003b8e;
+        border-top: 2px dashed #eee;
+        padding-top: 15px;
+        margin-top: 15px;
+    }
+    .checkout-btn{
+        width: 100%;
+        margin-top:20px;
+        background:#002b6b;
+        color:white;
+        padding:14px 20px;
+        border:none;
+        border-radius: 5px;
+        font-weight: bold;
+        font-size: 16px;
+        cursor: pointer;
+        transition: background 0.2s;
+        text-align: center;
+    }
+
+    .checkout-btn:hover{
+        background: orange;
+        color: #002b6b;
+    }
+    footer{
+        background:#002b6b;
+        color:white;
+        text-align:center;
+        padding:20px;
+        margin-top:60px;
+    }
+    @media(max-width: 768px){
+        .header{ flex-direction: column; gap: 15px; text-align: center;}
+        .search input{ width: 100%; }
+        .keranjang-container{ flex-direction: column; }
+        th, td { padding: 10px; font-size: 14px;}
+        .produk-info img{ width: 50px; height: 50px; }
+    }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">
+            <img src="/Logo Sipewa.jpeg" alt="Logo SIPEWA">
+            <div>
+                <h2>SIPEWA</h2>
+                <p>Pasar Ikan Waingapu</p>
+            </div>
+        </div>
+
+        <div class="search">
+            <input type="text" placeholder="Cari ikan...">
+            <button>🔍</button>
+        </div>
+
+        <div class="menu-kanan">
+            <a href="keranjang.html" class="active">🛒 Keranjang</a>
+            <a href="login.html">Login</a>
+        </div>
+    </header>
+
+    <nav class="navbar">
+        <a href="index.html">BERANDA</a>
+        <a href="produk.html">PRODUK</a>
+        <a href="pedagang.html">PEDAGANG</a>
+        <a href="keranjang.html" class="active">KERANJANG</a>
+        <a href="checkout2.html">CHECKOUT</a>
+        <a href="login.html">LOGIN</a>
+    </nav>
+
+    <main class="keranjang-container">
+        
+        <section class="tabel-produk">
+            <h2>Keranjang Belanja</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Produk</th>
+                        <th>Harga</th>
+                        <th>Jumlah</th>
+                        <th>Subtotal</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <div class="produk-info">
+                                <img src="/tongkol.jpeg" alt="Ikan Tongkol">
+                                <div>
+                                    <h4>Ikan Tongkol Segar</h4>
+                                    <small style="color:#777">Pedagang: Pak Andi</small>
+                                </div>
+                            </div>
+                        </td>
+                        <td>Rp 50.000</td>
+                        <td>2 kg</td>
+                        <td style="font-weight: bold;">Rp 100.000</td>
+                        <td><button class="btn-hapus" onclick="alert('Produk dihapus')">Hapus</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <aside class="ringkasan-belanja">
+            <h3>Ringkasan Belanja</h3>
+            <div class="row-ringkasan">
+                <span>Total Item</span>
+                <span>2 kg</span>
+            </div>
+            <div class="row-ringkasan">
+                <span>Total Harga Produk</span>
+                <span>Rp 100.000</span>
+            </div>
+            
+            <div class="row-ringkasan total-harga">
+                <span>Total Bayar</span>
+                <span>Rp 100.000</span>
+            </div>
+
+            <button class="checkout-btn" onclick="window.location.href='checkout2.html'">
+                Lanjut ke Checkout
+            </button>
+        </aside>
+
+    </main>
+
+    <footer>
+        <p>© 2026 SIPEWA - Pasar Ikan Waingapu</p>
+    </footer>
+
+</body>
+</html>

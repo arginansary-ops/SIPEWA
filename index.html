@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIPEWA - Pasar Ikan Waingapu</title>
+
+    <style>
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body{
+        background:#f4f6f9;
+        color: #333;
+    }
+    .header{
+        background:#003b8e;
+        color:white;
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        padding:15px 40px;
+    }
+
+    .logo{
+        display:flex;
+        align-items:center;
+        gap:10px;
+    }
+
+    .logo img{
+        width:55px;
+        height:55px;
+        object-fit: cover;
+        border-radius: 50%;
+    }
+
+    .logo h2{
+        font-size:24px;
+        line-height: 1.2;
+    }
+
+    .logo p{
+        font-size:12px;
+        opacity: 0.9;
+    }
+
+    .search{
+        display:flex;
+    }
+
+    .search input{
+        width:320px;
+        padding:10px 15px;
+        border:none;
+        outline:none;
+        border-radius:5px 0 0 5px;
+    }
+
+    .search button{
+        padding:10px 18px;
+        border:none;
+        background: orange;
+        color: white;
+        font-weight: bold;
+        cursor:pointer;
+        border-radius:0 5px 5px 0;
+        transition: background 0.2s;
+    }
+
+    .search button:hover {
+        background: #e08b00;
+    }
+
+    .menu-kanan{
+        display:flex;
+        gap:20px;
+        align-items: center;
+    }
+
+    .menu-kanan a{
+        color:white;
+        text-decoration:none;
+        font-weight: bold;
+    }
+    .navbar{
+        background:#002b6b;
+        display:flex;
+        justify-content:center;
+        gap:40px;
+        padding:15px;
+    }
+
+    .navbar a{
+        color:white;
+        text-decoration:none;
+        font-weight:bold;
+        transition: color 0.2s;
+    }
+
+    .navbar a:hover{
+        color:orange;
+    }
+
+    .active{
+        color:#ffd700 !important;
+        border-bottom: 2px solid #ffd700;
+        padding-bottom: 3px;
+    }
+    .hero{
+        background:white;
+        display:flex;
+        align-items:center;
+        padding:50px;
+        margin:30px auto;
+        max-width: 1200px;
+        border-radius:10px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        gap: 30px;
+    }
+
+    .hero-text{
+        width:45%;
+    }
+
+    .hero-text h1{
+        font-size:42px;
+        color:#003b8e;
+        margin-bottom:20px;
+        line-height: 1.2;
+    }
+
+    .hero-text p{
+        line-height:1.8;
+        margin-bottom:25px;
+        color: #555;
+    }
+
+    .btn-belanja{
+        display: inline-block;
+        background:#003b8e;
+        color:white;
+        text-decoration: none;
+        padding:12px 30px;
+        border-radius:5px;
+        font-weight: bold;
+        cursor:pointer;
+        transition: background 0.2s;
+    }
+
+    .btn-belanja:hover{
+        background: orange;
+        color: #002b6b;
+    }
+
+    .hero-image{
+        width:55%; /* Diperbaiki dari 100% agar pas berdampingan */
+    }
+
+    .hero-image img{
+        width:100%;
+        height: 350px;
+        object-fit: cover;
+        border-radius:10px;
+    }
+    .kategori{
+        padding:40px;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .kategori h2{
+        margin-bottom:25px;
+        color:#003b8e;
+        border-left: 4px solid orange;
+        padding-left: 10px;
+    }
+
+    .kategori-grid{
+        display:grid;
+        grid-template-columns:repeat(4,1fr);
+        gap:20px;
+    }
+
+    .kategori-card{
+        background:white;
+        padding:25px 20px;
+        text-align:center;
+        border-radius:10px;
+        box-shadow:0 2px 8px rgba(0,0,0,0.06);
+        transition: transform 0.2s;
+        cursor: pointer;
+    }
+
+    .kategori-card:hover{
+        transform: translateY(-3px);
+    }
+
+    .kategori-card img{
+        width:80px;
+        height:80px;
+        object-fit: contain;
+    }
+
+    .kategori-card p{
+        margin-top:12px;
+        font-weight:bold;
+        color: #444;
+    }
+    .produk{
+        padding:40px;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .produk h2{
+        margin-bottom:25px;
+        color:#003b8e;
+        border-left: 4px solid orange;
+        padding-left: 10px;
+    }
+
+    .produk-grid{
+        display:grid;
+        grid-template-columns:repeat(4,1fr);
+        gap:20px;
+    }
+
+    .card{
+        background:white;
+        border-radius:10px;
+        overflow:hidden;
+        box-shadow:0 2px 8px rgba(0,0,0,0.06);
+        transition: transform 0.3s, box-shadow 0.3s;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .card:hover{
+        transform: translateY(-5px);
+        box-shadow: 0 6px 15px rgba(0,0,0,0.12);
+    }
+
+    .card img{
+        width:100%;
+        height:200px;
+        object-fit:cover;
+    }
+
+    .card h3{
+        padding:12px 12px 5px;
+        font-size: 18px;
+    }
+
+    .card p.harga{
+        padding:0 12px 15px;
+        color:#003b8e;
+        font-weight:bold;
+    }
+
+    .card button{
+        width:calc(100% - 24px);
+        margin: 12px;
+        padding:12px;
+        border:none;
+        background:#003b8e;
+        color:white;
+        font-weight: bold;
+        border-radius:5px;
+        cursor: pointer;
+        margin-top: auto; /* Sejajarkan tombol otomatis di baris bawah */
+        transition: background 0.2s;
+    }
+
+    .card button:hover{
+        background: orange;
+        color: #002b6b;
+    }
+    .tentang{
+        background:white;
+        max-width: 1200px;
+        margin: 30px auto;
+        padding:40px;
+        border-radius:10px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+
+    .tentang h2{
+        color:#003b8e;
+        margin-bottom:15px;
+    }
+
+    .tentang p{
+        line-height:1.8;
+        color: #555;
+    }
+
+    footer{
+        background:#002b6b;
+        color:white;
+        text-align:center;
+        padding:25px;
+        margin-top:40px;
+    }
+    @media(max-width:992px){
+        .kategori-grid, .produk-grid{
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media(max-width:768px){
+        .header{
+            flex-direction:column;
+            gap:15px;
+            text-align: center;
+        }
+
+        .search input{
+            width:100%;
+        }
+
+        .navbar{
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .hero{
+            flex-direction:column;
+            padding: 30px 20px;
+            margin: 15px;
+        }
+
+        .hero-text, .hero-image{
+            width:100%;
+        }
+
+        .hero-text h1{
+            font-size: 30px;
+        }
+
+        .hero-image img{
+            height: 240px;
+        }
+
+        .kategori, .produk{
+            padding: 20px 15px;
+        }
+    }
+
+    @media(max-width:480px) {
+        .kategori-grid, .produk-grid{
+            grid-template-columns: 1fr;
+        }
+    }
+    </style>
+<script>
+function cariProduk() {
+
+    let input = document.getElementById("searchInput").value.toLowerCase();
+
+    let produk = document.querySelectorAll(".card");
+
+    produk.forEach(function(item){
+
+        let nama = item.querySelector(".namaProduk").textContent.toLowerCase();
+
+        if(nama.includes(input)){
+            item.style.display = "block";
+        } else {
+            item.style.display = "none";
+        }
+
+    });
+}</script>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">
+            <img src="/Logo Sipewa.jpeg" alt="Logo SIPEWA">
+            <div>
+                <h2>SIPEWA</h2>
+                <p>Pasar Ikan Waingapu</p>
+            </div>
+        </div>
+
+        <div class="search">
+            <input type="text"  id="searchinput"
+            placeholder="Cari produk..."
+            onkeyup="Cariproduk()">
+            <button type="button">🔍</button>
+            </onkeyup>
+        </div>
+
+        <div class="menu-kanan">
+            <a href="keranjang.html">🛒 Keranjang</a>
+            <a href="login.html">Login</a>
+        </div>
+    </header>
+
+    <nav class="navbar">
+    <a href="index.html">BERANDA</a>
+    <a href="produk.html">PRODUK</a>
+    <a href="pedagang.html">PEDAGANG</a>
+    <a href="keranjang.html">KERANJANG</a>
+    <a href="checkout2.html">CHECKOUT</a>
+    <a href="login.html">LOGIN</a>
+</nav>
+
+    <section class="hero">
+        <div class="hero-text">
+            <h1>Pasar Ikan Waingapu Online</h1>
+            <p>
+                Belanja ikan segar langsung dari nelayan lokal Waingapu dengan kualitas terbaik, higienis, dan harga terjangkau.
+            </p>
+            <a href="produk.html" class="btn-belanja">Belanja Sekarang</a>
+        </div>
+
+        <div class="hero-image">
+            <img src="/dermaga.jpg" alt="Dermaga Waingapu Sumba">
+        </div>
+    </section>
+
+    <section class="kategori">
+        <h2>Kategori Produk</h2>
+        <div class="kategori-grid">
+            <div class="kategori-card" onclick="window.location.href='produk.html'">
+                <img src="/kombong.jpeg" alt="Kategori Ikan Segar">
+                <p>Ikan Segar</p>
+            </div>
+
+            <div class="kategori-card" onclick="window.location.href='produk.html'">
+                <img src="/udang.jpeg" alt="Kategori Udang">
+                <p>Udang</p>
+            </div>
+
+            <div class="kategori-card" onclick="window.location.href='produk.html'">
+                <img src="/cumi.jpeg" alt="Kategori Cumi-Cumi">
+                <p>Cumi-Cumi</p>
+            </div>
+
+            <div class="kategori-card" onclick="window.location.href='produk.html'">
+                <img src="/mano.jpeg" alt="Kategori Lainnya">
+                <p>Lainnya</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="produk">
+        <h2>Produk Terlaris</h2>
+        <div class="produk-grid">
+            <div class="card">
+                <img src="/tongkol.jpeg" alt="Ikan Tongkol">
+                <h3>Ikan Tongkol</h3>
+                <p class="harga">Rp50.000 / Kg</p>
+                <button onclick="window.location.href='detail2.html'">Lihat Detail</button>
+            </div>
+
+            <div class="card">
+                <img src="/kakap.jpeg" alt="Ikan Kakap">
+                <h3>Ikan Kakap</h3>
+                <p class="harga">Rp100.000 / Kg</p>
+                <button onclick="window.location.href='detail1.html'">Lihat Detail</button>
+            </div>
+
+            <div class="card">
+                <img src="/kombong.jpeg" alt="Ikan Kombong">
+                <h3>Ikan Kombong</h3>
+                <p class="harga">Rp50.000 / Kg</p>
+                <button onclick="window.location.href='detail5.html'">Lihat Detail</button>
+            </div>
+
+            <div class="card">
+                <img src="/cumi.jpeg" alt="Cumi Segar">
+                <h3>Cumi Segar</h3>
+                <p class="harga">Rp75.000 / Kg</p>
+                <button onclick="window.location.href='detail3.html'">Lihat Detail</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="tentang">
+        <h2>Tentang SIPEWA</h2>
+        <p>
+            SIPEWA adalah Sistem Informasi Pasar Ikan Waingapu yang membantu masyarakat membeli hasil laut segar secara online langsung dari pedagang dan nelayan lokal di Kota Waingapu, Sumba Timur.
+        </p>
+    </section>
+
+    <footer>
+        <p>© 2026 SIPEWA - Pasar Ikan Waingapu</p>
+    </footer>
+
+</body>
+</html>

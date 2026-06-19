@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pedagang - SIPEWA</title>
+    <style>
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family: Arial, sans-serif;
+    }
+
+    body{
+        background:#f5f5f5;
+        color: #333;
+    }
+    .header{
+        background:#002B6B;
+        color:white;
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        padding:15px 40px;
+    }
+
+    .logo{
+        display:flex;
+        align-items:center;
+        gap:10px;
+    }
+
+    .logo img{
+        width:60px;
+        height:60px;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+
+    .logo h2{
+        font-size:28px;
+    }
+
+    .logo p{
+        font-size:14px;
+    }
+    .search{
+        display:flex;
+    }
+
+    .search input{
+        width:300px;
+        padding:10px;
+        border:none;
+        outline:none;
+        border-radius:5px 0 0 5px;
+    }
+
+    .search button{
+        padding:10px 15px;
+        border:none;
+        background:#F4B400;
+        border-radius:0 5px 5px 0;
+        cursor:pointer;
+    }
+    .menu-kanan{
+        display:flex;
+        align-items: center;
+        gap:20px;
+    }
+
+    .menu-kanan a{
+        color:white;
+        text-decoration:none;
+        font-weight: bold;
+    }
+
+    .menu-kanan a:hover{
+        color:#F4B400;
+    }
+    .navbar{
+        background:#001F4D;
+        display:flex;
+        justify-content:center;
+        gap:40px;
+        padding:15px;
+    }
+
+    .navbar a{
+        color:white;
+        text-decoration:none;
+        font-weight:bold;
+    }
+
+    .navbar a:hover{
+        color:#F4B400;
+    }
+
+    .navbar .active{
+        color:#F4B400;
+        border-bottom:3px solid #F4B400;
+        padding-bottom:5px;
+    }
+    .pedagang{
+        padding:40px;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .pedagang h1{
+        text-align:center;
+        color:#002B6B;
+        margin-bottom:10px;
+    }
+
+    .pedagang > p{
+        text-align:center;
+        color:#666;
+        margin-bottom:40px;
+    }
+    .pedagang-grid{
+        display:grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap:30px;
+    }
+    .pedagang-card{
+        background:white;
+        padding:25px;
+        border-radius:15px;
+        text-align:center;
+        box-shadow: 0 4px 15px rgba(0,0,0,.08);
+        transition:.3s;
+    }
+
+    .pedagang-card:hover{
+        transform:translateY(-10px);
+        box-shadow: 0 8px 25px rgba(0,0,0,.15);
+    }
+
+    .pedagang-card img{
+        width:150px;
+        height:150px;
+        border-radius:50%;
+        object-fit:cover;
+        border:4px solid #F4B400;
+        margin-bottom:20px;
+    }
+
+    .pedagang-card h3{
+        color:#002B6B;
+        margin-bottom:15px;
+        font-size: 22px;
+    }
+
+    .pedagang-card p{
+        margin-bottom:10px;
+        color:#555;
+        font-size: 15px;
+    }
+
+    .pedagang-card button{
+        margin-top:15px;
+        padding:12px 25px;
+        border:none;
+        background:#002B6B;
+        color:white;
+        border-radius:8px;
+        cursor:pointer;
+        font-weight:bold;
+        width: 100%;
+        transition: 0.2s;
+    }
+
+    .pedagang-card button:hover{
+        background:#F4B400;
+        color:#002B6B;
+    }
+    footer{
+        background:#002B6B;
+        color:white;
+        text-align:center;
+        padding:20px;
+        margin-top:50px;
+    }
+
+    /* RESPONSIVE */
+    @media(max-width:768px){
+        .header{
+            flex-direction:column;
+            gap:15px;
+            text-align: center;
+        }
+
+        .search input {
+            width: 100%;
+        }
+
+        .navbar{
+            justify-content: flex-start;
+            overflow-x: auto;
+            white-space: nowrap;
+            gap:25px;
+            padding: 15px 20px;
+        }
+        
+        .navbar::-webkit-scrollbar {
+            display: none; /* Menyembunyikan scrollbar di mobile agar rapi */
+        }
+
+        .pedagang-grid{
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+        
+        .pedagang {
+            padding: 20px;
+        }
+    }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">
+            <img src="/Logo Sipewa.jpeg" alt="Logo SIPEWA">
+            <div>
+                <h2>SIPEWA</h2>
+                <p>Pasar Ikan Waingapu</p>
+            </div>
+        </div>
+
+        <div class="search">
+            <input type="text" placeholder="Cari pedagang...">
+            <button>🔍</button>
+        </div>
+
+        <div class="menu-kanan">
+            <a href="keranjang.html">🛒 Keranjang</a>
+            <a href="login.html">Login</a>
+        </div>
+    </header>
+
+    <nav class="navbar">
+        <a href="index.html">BERANDA</a>
+        <a href="produk.html">PRODUK</a>
+        <a href="pedagang.html" class="active">PEDAGANG</a>
+        <a href="keranjang.html">KERANJANG</a>
+        < hreaf="checkout2.html">CHECKOUT</a>
+        
+    </nav>
+
+    <section class="pedagang">
+        <h1>Profil Pedagang</h1>
+        <p>Kenali para pedagang yang menjual hasil laut terbaik di Pasar Ikan Waingapu.</p>
+
+        <div class="pedagang-grid">
+
+            <div class="pedagang-card">
+                <img src="/arif.jpeg" alt="Foto Arif">
+                <h3>Arif</h3>
+                <p><b>Menjual:</b> Ikan Tongkol, Ikan Tuna, Ikan Batu, cumi-cumi</p>
+                <p><b>Pengalaman:</b> 10 Tahun</p>
+                <p>📍 Los A - Pasar Ikan Waingapu</p>
+                <button onclick="lihatProduk('Arif')">Lihat Produk</button>
+            </div>
+
+            <div class="pedagang-card">
+                <img src="/Sri.jpeg" alt="Foto Sri Wahyuni">
+                <h3>Sri Wahyuni</h3>
+                <p><b>Menjual:</b> Ikan batu, Tongkol, Ikan Mano</p>
+                <p><b>Pengalaman:</b> 2 Tahun</p>
+                <p>📍 Los B - Pasar Ikan Waingapu</p>
+                <button onclick="lihatProduk('Sri')">Lihat Produk</button>
+            </div>
+
+            <div class="pedagang-card">
+                <img src="/Rifky.jpeg" alt="Foto Rifky">
+                <h3> Rifky</h3>
+                <p><b>Menjual:</b> Ikan Manu, Ikan Tembang, </p>
+                <p><b>Pengalaman:</b> 15 Tahun</p>
+                <p>📍 Los C - Pasar Ikan Waingapu</p>
+                <button onclick="lihatProduk('Rifky')">Lihat Produk</button>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 SIPEWA - Pasar Ikan Waingapu</p>
+    </footer>
+
+    <script>
+        function lihatProduk(namaPedagang) {
+            window.location.href = "produk.html?pedagang=" + namaPedagang;
+        }
+    </script>
+</body>
+</html>

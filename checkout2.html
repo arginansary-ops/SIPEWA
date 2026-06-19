@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - SIPEWA</title>
+    <style>
+    * {
+        margin:0; padding:0; box-sizing:border-box;
+        font-family:'Segoe UI', sans-serif;
+    }
+    body { background:#f4f6f9; color:#333; }
+
+    /* HEADER & NAVBAR */
+    .header {
+        background:#003b8e; color:white; display:flex;
+        justify-content:space-between; align-items:center; padding:15px 40px;
+    }
+    .logo { display:flex; align-items:center; gap:10px; }
+    /* KOREKSI: Menghapus tanda '/' agar gambar lokal terbaca */
+    .logo img { width:60px; height:60px; border-radius: 50%; object-fit: cover; }
+    .logo h2 { font-size:24px; }
+    .logo p { font-size:12px; }
+    .search { display:flex; }
+    .search input { width:350px; padding:10px; border:none; outline:none; border-radius:5px 0 0 5px; }
+    .search button { border:none; padding:10px 15px; cursor:pointer; background: orange; color: white; border-radius:0 5px 5px 0; }
+    .menu-kanan { display:flex; gap:20px; align-items: center; }
+    .menu-kanan a { color:white; text-decoration:none; font-weight:bold; }
+    .navbar { background:#002b6b; display:flex; justify-content:center; gap:40px; padding:15px; }
+    .navbar a { text-decoration:none; color:white; font-weight:bold; }
+    .navbar a:hover { color:#ffd700; }
+    .active { color:#ffd700 !important; border-bottom:3px solid #ffd700; padding-bottom:5px; }
+
+    /* CHECKOUT LAYOUT */
+    .checkout-container {
+        display:flex; gap:20px; padding:30px; max-width: 1200px; margin: 0 auto; align-items: flex-start;
+    }
+    .form-checkout {
+        flex:2; background:white; padding:25px; border-radius:10px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    .form-checkout h2, .ringkasan h2 { margin-bottom: 20px; color: #003b8e; }
+    .form-checkout input, .form-checkout textarea, .form-checkout select {
+        width:100%; padding:12px; margin-bottom:15px; border:1px solid #ddd; border-radius:5px; outline: none;
+    }
+    .form-checkout input:focus, .form-checkout textarea:focus, .form-checkout select:focus { border-color: #003b8e; }
+    .form-checkout textarea { height:120px; resize: none; }
+    
+    .ringkasan { flex:1; background:white; padding:25px; border-radius:10px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .item-pesanan { display: flex; justify-content: space-between; margin-bottom: 15px; }
+    .total-harga { display: flex; justify-content: space-between; align-items: center; margin-top: 15px; margin-bottom: 20px; }
+    
+    .pesan-btn {
+        width:100%; padding:14px; background:#003b8e; color:white; border:none; border-radius:5px;
+        cursor:pointer; font-weight: bold; font-size: 16px; transition: background 0.2s;
+    }
+    .pesan-btn:hover { background: orange; color: #002b6b; }
+    hr { border: 0; border-top: 1px solid #ddd; margin: 15px 0; }
+    footer { background:#002b6b; color:white; text-align:center; padding:20px; margin-top:40px; }
+
+    @media(max-width:768px){
+        .header { flex-direction:column; gap:15px; text-align: center; }
+        .search input { width: 100%; }
+        .checkout-container { flex-direction:column; padding: 15px; }
+        .form-checkout, .ringkasan { width: 100%; }
+    }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">
+            <img src="Logo Sipewa.jpeg" alt="Logo SIPEWA">
+            <div>
+                <h2>SIPEWA</h2>
+                <p>Pasar Ikan Waingapu</p>
+            </div>
+        </div>
+        <div class="search">
+            <input type="text" placeholder="Cari produk...">
+            <button>🔍</button>
+        </div>
+        <div class="menu-kanan">
+            <a href="keranjang.html">🛒 Keranjang</a>
+            <a href="login.html">Login</a>
+        </div>
+    </header>
+
+    <nav class="navbar">
+        <a href="index.html">BERANDA</a>
+        <a href="produk.html">PRODUK</a>
+        <a href="keranjang.html">KERANJANG</a>
+        <a href="checkout2.html" class="active">CHECKOUT</a>
+    </nav>
+
+    <section class="checkout-container">
+        <div class="form-checkout">
+            <h2>Data Pembeli</h2>
+            <form id="checkoutForm" onsubmit="pesanBerhasil(event)">
+                <input type="text" placeholder="Nama Lengkap" required>
+                <input type="tel" placeholder="Nomor HP (Contoh: 0812345678)" required>
+                <textarea placeholder="Alamat Lengkap Pengiriman" required></textarea>
+                <select required>
+                    <option value="">Pilih Metode Pembayaran</option>
+                    <option value="transfer">Transfer Bank</option>
+                    <option value="cod">COD (Bayar di Tempat)</option>
+                    <option value="ewallet">E-Wallet (OVO / Dana)</option>
+                </select>
+            </form>
+        </div>
+
+        <div class="ringkasan">
+            <h2>Ringkasan Pesanan</h2>
+            <hr>
+
+            <div class="item-pesanan">
+                <p id="nama-produk">Memuat produk...</p>
+                <p id="jumlah-beli" style="color:#003b8e; font-weight:bold;">0 kg</p>
+            </div>
+
+            <hr>
+
+            <div class="total-harga">
+                <h3>Total:</h3>
+                <h2 id="total-checkout" style="color: #003b8e;">Rp 0</h2>
+            </div>
+
+            <button type="submit" form="checkoutForm" class="pesan-btn">
+                Buat Pesanan
+            </button>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 SIPEWA - Pasar Ikan Waingapu</p>
+    </footer>
+
+    <script>
+        window.onload = function() {
+            let produkDiterima = localStorage.getItem("namaProduk");
+            let jumlahDiterima = localStorage.getItem("jumlahBeli");
+            let hargaDiterima = localStorage.getItem("totalBelanja");
+            
+            if (produkDiterima && jumlahDiterima && hargaDiterima) {
+                document.getElementById("nama-produk").innerText = produkDiterima;
+                document.getElementById("jumlah-beli").innerText = jumlahDiterima + " kg";
+                
+                let formatRupiah = parseInt(hargaDiterima).toLocaleString('id-ID');
+                document.getElementById("total-checkout").innerText = "Rp " + formatRupiah;
+            } else {
+                document.getElementById("nama-produk").innerText = "Belum ada pesanan";
+                document.getElementById("jumlah-beli").innerText = "0 kg";
+                document.getElementById("total-checkout").innerText = "Rp 0";
+            }
+        };
+
+        function pesanBerhasil(event) {
+            event.preventDefault(); 
+            alert("🎉 Pesanan Anda Berhasil Dibuat!\nTerima kasih telah berbelanja di SIPEWA Pasar Ikan Waingapu.");
+            localStorage.removeItem("namaProduk");
+            localStorage.removeItem("jumlahBeli");
+            localStorage.removeItem("totalBelanja");
+            
+            window.location.href = "index.html"; 
+        }
+    </script>
+</body>
+</html>
